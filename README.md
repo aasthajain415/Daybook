@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Daybook
 
-## Getting Started
+A personal daily journal PWA — text entries, photos, and text-to-speech playback. Built for you and a few friends.
 
-First, run the development server:
+**Stack:** Next.js 14 · Supabase (auth + DB + storage) · Tailwind · browser `SpeechSynthesis` · `next-pwa`
+
+## One-time setup
+
+### 1. Create a Supabase project
+
+1. Go to https://supabase.com → **New project**.
+2. After it provisions, open **Project Settings → API**.
+3. Copy the **Project URL** and the **anon public** key.
+
+### 2. Configure env vars
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.local.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then fill in `.env.local`:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+NEXT_PUBLIC_SUPABASE_URL=https://xxxxxxxxxx.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOi...
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 3. Run the database schema
 
-## Learn More
+In Supabase → **SQL Editor → New query**, paste the contents of `supabase/schema.sql`, and run it. This creates the `entries` and `entry_images` tables, a private `entry-images` storage bucket, and row-level security so users only see their own data.
 
-To learn more about Next.js, take a look at the following resources:
+### 4. (Optional) Lock down sign-ups
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Supabase → **Authentication → Providers → Email** — keep magic link on. If you want to restrict to just you + friends, turn **Allow new users to sign up** off, and invite users manually from the dashboard.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Run it
 
-## Deploy on Vercel
+```bash
+npm install
+npm run dev
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Open http://localhost:3000 on your phone (same Wi-Fi) — or deploy to Vercel and install from your phone's browser (Share → Add to Home Screen).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project layout
+
+```
+app/
+  page.tsx                  — list of entries
+  login/page.tsx            — magic-link sign in
+  auth/callback/route.ts    — OAuth callback
+  entries/new/page.tsx      — new entry
+  entries/[id]/page.tsx     — view entry + TTS playback
+  entries/[id]/edit/page.tsx
+  components/
+    EntryEditor.tsx         — title, body, image upload
+    TextToSpeech.tsx        — play / pause / voice / speed
+    SignOutButton.tsx
+    DeleteEntryButton.tsx
+lib/supabase/
+  client.ts                 — browser Supabase client
+  server.ts                 — server-component Supabase client
+middleware.ts               — auth redirects
+public/
+  manifest.json             — PWA manifest
+  icons/                    — placeholder PNGs (replace with real ones)
+supabase/schema.sql         — DB + RLS + Storage setup
+```
+
+## Replacing the PWA icons
+
+`public/icons/icon-192.png` and `icon-512.png` are solid-violet placeholders. Generate real ones (e.g. https://realfavicongenerator.net) and overwrite them — keep the filenames identical.
+
+## Notes
+
+- PWA is disabled in dev (`disable: process.env.NODE_ENV === "development"` in `next.config.mjs`). Build and start to test the service worker: `npm run build && npm start`.
+- TTS uses the browser's built-in voices — quality varies by device. iOS Safari has fewer voices than desktop Chrome.
+- No AI services used. If you later want natural-sounding narration, swap `TextToSpeech.tsx` for an API call to ElevenLabs / OpenAI TTS / Google Cloud TTS.
