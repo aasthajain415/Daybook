@@ -11,7 +11,7 @@
   --border: #E6EFEF;
   --accent: #5D6B6B;
   --accent-hover: #4A5757;
-  --blush: #F7CBCA;
+  --blush: #C5B5E2;
   --mauve: #DDD3D3;
 }
 
@@ -26,18 +26,18 @@ body {
   font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   font-feature-settings: "ss01", "ss02";
   background-image:
-    radial-gradient(ellipse 70% 45% at 12% -5%, rgba(247, 203, 202, 0.65), transparent 65%),
+    radial-gradient(ellipse 70% 45% at 12% -5%, rgba(197, 181, 226, 0.65), transparent 65%),
     radial-gradient(ellipse 65% 40% at 95% 15%, rgba(221, 211, 211, 0.55), transparent 68%),
     radial-gradient(ellipse 80% 50% at 50% 45%, rgba(252, 253, 253, 0.7), transparent 75%),
     radial-gradient(ellipse 70% 50% at 10% 90%, rgba(213, 229, 229, 0.7), transparent 65%),
     radial-gradient(ellipse 55% 40% at 92% 100%, rgba(181, 192, 192, 0.45), transparent 65%),
-    linear-gradient(175deg, #FDEEED 0%, #F7FAFA 30%, #F1F7F7 55%, #E6EFEF 80%, #D5E5E5 100%);
+    linear-gradient(175deg, #F2EFFA 0%, #F7FAFA 30%, #F1F7F7 55%, #E6EFEF 80%, #D5E5E5 100%);
   background-attachment: fixed;
 }
 
 /* Selection */
 ::selection {
-  background: rgba(247, 203, 202, 0.55);
+  background: rgba(197, 181, 226, 0.55);
   color: #3B4747;
 }
 
@@ -113,7 +113,7 @@ body {
   margin: 0;
 }
 .rt-content blockquote {
-  border-left: 3px solid #F7CBCA;
+  border-left: 3px solid #C5B5E2;
   padding: 0.2em 0 0.2em 1rem;
   color: #5D6B6B;
   font-style: italic;
@@ -124,7 +124,7 @@ body {
 .rt-content a {
   color: #5D6B6B;
   text-decoration: underline;
-  text-decoration-color: rgba(247, 203, 202, 0.8);
+  text-decoration-color: rgba(197, 181, 226, 0.8);
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }

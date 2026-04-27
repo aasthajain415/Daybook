@@ -6,8 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import { createClient } from "@/lib/supabase/client";
-import TextToSpeech from "./TextToSpeech";
-import { htmlToText, looksLikeHTML } from "@/lib/html";
+import { looksLikeHTML } from "@/lib/html";
 
 const EntryEditor = dynamic(() => import("./EntryEditor"), {
   ssr: false,
@@ -65,7 +64,6 @@ export default function ArticleView({
     );
   }
 
-  const ttsText = [title, htmlToText(body)].filter(Boolean).join(". ");
   const bodyIsHTML = looksLikeHTML(body);
   const d = new Date(createdAt);
   const dateStr = d.toLocaleDateString(undefined, {
@@ -118,12 +116,6 @@ export default function ArticleView({
           </h1>
         )}
       </div>
-
-      {ttsText && (
-        <div className="glass rounded-2xl border border-white/70 shadow-soft px-4 py-3">
-          <TextToSpeech text={ttsText} />
-        </div>
-      )}
 
       {body && (
         bodyIsHTML ? (

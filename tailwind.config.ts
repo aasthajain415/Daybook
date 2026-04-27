@@ -35,14 +35,14 @@ const config: Config = {
           600: "#4A5757",
           700: "#3B4747",
         },
-        // Blush pink accent (FAB, confirmations, listening state)
+        // Cool lilac accent (FAB, confirmations, listening state)
         sage: {
-          200: "#FDEEED",
-          300: "#FADCDB",
-          400: "#F9D2D1",
-          500: "#F7CBCA",
-          600: "#E8B3B1",
-          700: "#D29A97",
+          200: "#F2EFFA",
+          300: "#E5DEF5",
+          400: "#D5C8EC",
+          500: "#C5B5E2",
+          600: "#A790CC",
+          700: "#8E73B6",
         },
         // Dusty mauve-gray (from 2nd band in palette)
         mauve: {
@@ -68,7 +68,7 @@ const config: Config = {
       boxShadow: {
         soft: "0 1px 2px rgba(59,71,71,0.04), 0 8px 24px -12px rgba(93,107,107,0.18)",
         blush:
-          "0 1px 2px rgba(210,154,151,0.15), 0 12px 30px -14px rgba(247,203,202,0.55)",
+          "0 1px 2px rgba(142,115,182,0.15), 0 12px 30px -14px rgba(197,181,226,0.55)",
         glass:
           "0 1px 0 rgba(255,255,255,0.7) inset, 0 1px 2px rgba(59,71,71,0.04), 0 10px 30px -14px rgba(93,107,107,0.22)",
       },

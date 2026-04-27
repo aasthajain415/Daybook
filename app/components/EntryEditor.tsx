@@ -9,6 +9,7 @@ import SpeechToText from "./SpeechToText";
 import TextToSpeech from "./TextToSpeech";
 import RichTextEditor, { type RichTextEditorHandle } from "./RichTextEditor";
 import { htmlToText } from "@/lib/html";
+import { resizeImage } from "@/lib/image";
 
 type ExistingImage = { path: string; url: string };
 
@@ -81,13 +82,14 @@ export default function EntryEditor({
       }
 
       for (const file of newFiles) {
-        const ext = file.name.split(".").pop() || "jpg";
+        const resized = await resizeImage(file);
+        const ext = resized.name.split(".").pop() || "jpg";
         const path = `${user.id}/${id}/${Date.now()}-${Math.random()
           .toString(36)
           .slice(2, 8)}.${ext}`;
         const { error: upErr } = await supabase.storage
           .from("entry-images")
-          .upload(path, file, { cacheControl: "3600", upsert: false });
+          .upload(path, resized, { cacheControl: "3600", upsert: false });
         if (upErr) throw upErr;
         await supabase.from("entry_images").insert({
           entry_id: id,
