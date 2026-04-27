@@ -4,10 +4,19 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import { createClient } from "@/lib/supabase/client";
-import EntryEditor from "./EntryEditor";
 import TextToSpeech from "./TextToSpeech";
 import { htmlToText, looksLikeHTML } from "@/lib/html";
+
+const EntryEditor = dynamic(() => import("./EntryEditor"), {
+  ssr: false,
+  loading: () => (
+    <div className="rounded-2xl border border-white/70 glass shadow-soft px-5 py-8 text-center text-taupe-500 text-sm">
+      Loading editor…
+    </div>
+  ),
+});
 
 type ExistingImage = { path: string; url: string };
 

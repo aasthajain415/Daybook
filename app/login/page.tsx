@@ -40,7 +40,7 @@ export default function LoginPage() {
         </div>
 
         <div className="glass rounded-[28px] border border-white/70 shadow-soft px-7 py-8">
-          <h2 className="font-display text-3xl text-walnut-900 text-center">
+          <h2 className="font-display italic text-4xl text-walnut-900 text-center">
             Welcome back
           </h2>
           <p className="text-sm text-taupe-500 text-center mt-2 mb-7">
